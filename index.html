@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dedek Tapita — Curriculum Vitae</title>
+    <meta name="description" content="Curriculum Vitae pribadi Dedek Tapita, S1 Sistem Informasi — Kota Palembang.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('cv-theme');
+                if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <style>
+        :root {
+            --bg: #f1f5f7;
+            --bg-accent: #dff0f3;
+            --surface: #ffffff;
+            --surface-alt: #f7fafb;
+            --border: #dce5e9;
+            --border-strong: #c3d2d9;
+            --text: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #007f8d;
+            --accent-deep: #0b5d69;
+            --accent-hover: #006672;
+            --accent-soft: #e3f4f6;
+            --accent-text: #006b77;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --success-text: #065f46;
+            --error-bg: #fef2f2;
+            --error-border: #fecaca;
+            --error-text: #991b1b;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 12px 32px -14px rgba(11, 93, 105, 0.2);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --container: 1100px;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        }
+
+        html[data-theme="dark"] {
+            --bg: #0b1215;
+            --bg-accent: #0d262b;
+            --surface: #111c21;
+            --surface-alt: #16242b;
+            --border: #21343d;
+            --border-strong: #314b57;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent: #22b8c8;
+            --accent-deep: #0f4c57;
+            --accent-hover: #42cde0;
+            --accent-soft: rgba(34, 184, 200, 0.14);
+            --accent-text: #5cd8e6;
+            --success-bg: rgba(16, 185, 129, 0.14);
+            --success-border: rgba(52, 211, 153, 0.35);
+            --success-text: #a7f3d0;
+            --error-bg: rgba(239, 68, 68, 0.14);
+            --error-border: rgba(248, 113, 113, 0.35);
+            --error-text: #fecaca;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 16px 38px -18px rgba(0, 0, 0, 0.55);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background:
+                radial-gradient(900px 420px at 88% -8%, var(--bg-accent), transparent 65%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea { font-family: inherit; }
+
+        .container {
+            width: min(100% - 32px, var(--container));
+            margin-inline: auto;
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: color-mix(in srgb, var(--surface) 86%, transparent);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            height: 66px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: var(--accent);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        html[data-theme="dark"] .brand-mark { color: #071618; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: var(--accent-soft);
+            color: var(--accent-text);
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .icon-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+
+        .theme-icon-moon { display: block; }
+        .theme-icon-sun { display: none; }
+        html[data-theme="dark"] .theme-icon-moon { display: none; }
+        html[data-theme="dark"] .theme-icon-sun { display: block; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn:active { transform: translateY(1px); }
+
+        .btn-primary { background: var(--accent); color: #ffffff; }
+        html[data-theme="dark"] .btn-primary { color: #071618; }
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .btn-outline {
+            background: var(--surface);
+            border-color: var(--border-strong);
+            color: var(--text);
+        }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent-text); }
+
+        .menu-toggle { display: none; }
+
+        /* ================= MAIN & HERO ================= */
+        main { padding: 30px 0 60px; }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            padding: 26px;
+        }
+
+        .hero-card {
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 24px;
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-deep), var(--accent), #22b8c8);
+        }
+
+        .hero-top {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .avatar-wrap {
+            width: 124px;
+            height: 124px;
+            border-radius: 999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 4px solid var(--accent-soft);
+            box-shadow: var(--shadow-md);
+            background: linear-gradient(135deg, #006672, #007f8d 55%, #164e63);
+            display: grid;
+            place-items: center;
+        }
+
+        .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+        .avatar-initials {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.04em;
+            user-select: none;
+        }
+
+        .hero-name {
+            font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 16px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            margin-bottom: 10px;
+        }
+
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hero-tagline {
+            color: var(--text-secondary);
+            max-width: 66ch;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 13px 16px;
+        }
+
+        .stat-value {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--accent-text);
+            line-height: 1.2;
+        }
+
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+        /* ================= 2-COLUMN CV GRID ================= */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        .sidebar, .content { display: flex; flex-direction: column; gap: 22px; }
+        .sidebar { position: sticky; top: 88px; }
+
+        .sidebar-profile {
+            background: linear-gradient(165deg, var(--accent) 0%, var(--accent-deep) 100%);
+            color: #ffffff;
+            border: none;
+            box-shadow: var(--shadow-md);
+        }
+
+        html[data-theme="dark"] .sidebar-profile {
+            background: linear-gradient(165deg, #0b5d69 0%, #09353d 100%);
+            border: 1px solid #1f4d57;
+        }
+
+        .sidebar-profile .section-title { color: #ffffff; }
+        .sidebar-profile .section-icon { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+        .sidebar-profile .info-label { color: rgba(255, 255, 255, 0.72); }
+        .sidebar-profile .info-value { color: #ffffff; }
+        .sidebar-profile .info-item .ico { color: rgba(255, 255, 255, 0.86); }
+        .sidebar-profile .copy-btn {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+        }
+        .sidebar-profile .copy-btn:hover { background: rgba(255, 255, 255, 0.28); }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.06rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        /* ================= INFO PRIBADI ================= */
+        .info-list { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+        .info-item { display: flex; align-items: flex-start; gap: 11px; font-size: 0.88rem; }
+        .info-item .ico { color: var(--accent-text); margin-top: 2px; flex-shrink: 0; }
+
+        .info-label {
+            display: block;
+            font-size: 0.71rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 1px;
+        }
+
+        .info-value { color: var(--text); font-weight: 500; word-break: break-word; line-height: 1.45; }
+        .info-value a:hover { text-decoration: underline; }
+        .copy-inline { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        .copy-btn {
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text-muted);
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: inline-grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        /* ================= KEAHLIAN ================= */
+        .sub-heading {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin: 16px 0 10px;
+        }
+
+        .sub-heading:first-of-type { margin-top: 0; }
+
+        .skill-chip-list { display: flex; flex-direction: column; gap: 8px; }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .skill-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .tag-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* ================= PROSE ================= */
+        .prose p { color: var(--text-secondary); font-size: 0.95rem; }
+        .prose p + p { margin-top: 12px; }
+
+        /* ================= TIMELINE ================= */
+        .timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+            padding-left: 22px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            left: 5px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item { position: relative; }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -22px;
+            top: 7px;
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 2.5px solid var(--accent);
+        }
+
+        .timeline-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px 16px;
+            margin-bottom: 4px;
+        }
+
+        .timeline-company-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.35;
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+            white-space: nowrap;
+        }
+
+        .timeline-role {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            margin-bottom: 6px;
+        }
+
+        .timeline-desc { font-size: 0.92rem; color: var(--text-secondary); }
+
+        /* ================= SERTIFIKAT / HKI ================= */
+        .cert-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+        }
+
+        .cert-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px 16px;
+            margin-bottom: 6px;
+        }
+
+        .cert-title { font-size: 1rem; font-weight: 800; color: var(--text); }
+        .cert-issuer { font-size: 0.9rem; font-weight: 600; color: var(--accent-text); margin-bottom: 8px; }
+
+        .cert-code {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .cert-desc { font-size: 0.91rem; color: var(--text-secondary); }
+
+        /* ================= KONTAK ================= */
+        .contact-form { display: grid; gap: 14px; }
+        .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+        .field label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        .field input, .field textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface-alt);
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .field input:focus, .field textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--surface);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .field textarea { min-height: 110px; resize: vertical; }
+        .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid;
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+        }
+        .alert strong { display: block; margin-bottom: 3px; }
+        .alert-success { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+        .alert-error { background: var(--error-bg); border-color: var(--error-border); color: var(--error-text); }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .contact-note { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* ================= FOOTER & TOAST ================= */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 0 32px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-top { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text-secondary); }
+        .back-top:hover { color: var(--accent-text); }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translate(-50%, 16px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 100;
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 940px) {
+            .cv-grid { grid-template-columns: 1fr; }
+            .sidebar { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        }
+
+        @media (max-width: 780px) {
+            .nav-links {
+                position: fixed;
+                top: 66px;
+                left: 0;
+                right: 0;
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 12px 16px;
+                display: none;
+                box-shadow: var(--shadow-md);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 10px 12px; }
+            .menu-toggle { display: grid; }
+            .btn-print-label { display: none; }
+            .hero-top { grid-template-columns: 1fr; gap: 18px; }
+            .avatar-wrap { width: 96px; height: 96px; }
+            .avatar-initials { font-size: 2rem; }
+            .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sidebar, .form-row { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .card { padding: 20px; border-radius: 14px; }
+            .hero-cta .btn { width: 100%; }
+        }
+
+        /* ================= PRINT / SIMPAN PDF ================= */
+        @media print {
+            @page { size: A4; margin: 11mm; }
+            html, body { background: #ffffff !important; color: #111827 !important; font-size: 9.8pt; }
+            .navbar, .hero-cta, .copy-btn, .contact-card, .toast, footer { display: none !important; }
+            main { padding: 0 !important; }
+            .container { width: 100% !important; max-width: none !important; }
+            .card {
+                border: 1px solid #d1d5db !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                color: #111827 !important;
+                padding: 16px !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .sidebar-profile {
+                background: #007f8d !important;
+                color: #ffffff !important;
+                border: none !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            .sidebar-profile .section-title,
+            .sidebar-profile .info-value,
+            .sidebar-profile .info-label,
+            .sidebar-profile .info-item .ico { color: #ffffff !important; }
+            .hero-card { margin-bottom: 14px !important; }
+            .hero-card::before { display: none; }
+            .hero-stats { margin-top: 12px !important; padding-top: 12px !important; }
+            .cv-grid { grid-template-columns: 235px minmax(0, 1fr) !important; gap: 14px !important; }
+            .sidebar { position: static !important; display: flex !important; flex-direction: column !important; gap: 14px !important; }
+            .content { gap: 14px !important; }
+        }
+    </style>
+</head>
+<body id="top">
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="brand">
+                <span class="brand-mark">DT</span>
+                <span>Dedek Tapita</span>
+            </a>
+
+            <nav aria-label="Navigasi utama">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#pengalaman">Pengalaman</a></li>
+                    <li><a href="#sertifikasi">Sertifikasi</a></li>
+                    <li><a href="#pendidikan">Pendidikan</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="themeToggle" aria-label="Ganti tema gelap/terang" title="Ganti Tema">
+                    <span class="theme-icon-moon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+                    <span class="theme-icon-sun"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-17.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg></span>
+                </button>
+                <button type="button" class="btn btn-primary" onclick="window.print()" title="Cetak atau simpan CV sebagai PDF">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>                    <span class="btn-print-label">Cetak / PDF</span>
+                </button>
+                <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- ================= HERO / RINGKASAN CV ================= -->
+            <section class="card hero-card" aria-label="Profil Utama">
+                <div class="hero-top">
+                    <div class="avatar-wrap">
+                                                    <img src="Asset/1.webp" alt="Foto profil Dedek Tapita">
+                                            </div>
+
+                    <div>
+                        <h1 class="hero-name">Dedek Tapita</h1>
+                        <p class="hero-meta">
+                            <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg> S1 Sistem Informasi</span>
+                            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Kota Palembang</span>
+                        </p>
+                        <p class="hero-tagline">Lulusan Sistem Informasi dengan kemampuan penggunaan perangkat lunak pendukung proses bisnis, administrasi, dan basic coding.</p>
+                        <div class="hero-cta">
+                            <a href="#kontak" class="btn btn-primary">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m22 7-10 6L2 7"/></svg>                                Hubungi Saya
+                            </a>
+                            <a href="https://wa.me/6285841634350?text=Halo%20Dedek%20Tapita%2C%20saya%20tertarik%20menghubungi%20Anda%20terkait%20CV."
+                               target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>                                Chat WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-stats">
+                                            <div class="stat-box">
+                            <div class="stat-value">S1</div>
+                            <div class="stat-label">Sistem Informasi (2025)</div>
+                        </div>
+                                            <div class="stat-box">
+                            <div class="stat-value">3.16</div>
+                            <div class="stat-label">IPK Kelulusan</div>
+                        </div>
+                                            <div class="stat-box">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Pengalaman Kerja &amp; Magang</div>
+                        </div>
+                                            <div class="stat-box">
+                            <div class="stat-value">1</div>
+                            <div class="stat-label">Sertifikat HKI (DJKI)</div>
+                        </div>
+                                    </div>
+            </section>
+
+            <!-- ================= LAYOUT 2 KOLOM CV ================= -->
+            <div class="cv-grid">
+                <!-- ========== SIDEBAR KIRI ========== -->
+                <aside class="sidebar">
+                    <!-- Data Pribadi -->
+                    <section class="card sidebar-profile" aria-label="Data Pribadi">
+                        <div class="section-head">
+                            <h2 class="section-title">
+                                <span class="section-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span>
+                                Data Pribadi
+                            </h2>
+                        </div>
+
+                        <ul class="info-list">
+                            <li class="info-item">
+                                <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                                <div>
+                                    <span class="info-label">Tanggal Lahir</span>
+                                    <span class="info-value">24 September 2003</span>
+                                </div>
+                            </li>
+                            <li class="info-item">
+                                <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span>
+                                <div>
+                                    <span class="info-label">Jenis Kelamin</span>
+                                    <span class="info-value">Laki-laki</span>
+                                </div>
+                            </li>
+                            <li class="info-item">
+                                <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m22 7-10 6L2 7"/></svg></span>
+                                <div>
+                                    <span class="info-label">Email</span>
+                                    <span class="info-value copy-inline">
+                                        <a href="mailto:dedektapita2@gmail.com">dedektapita2@gmail.com</a>
+                                        <button type="button" class="copy-btn" data-copy="dedektapita2@gmail.com" title="Salin email" aria-label="Salin email">
+                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>                                        </button>
+                                    </span>
+                                </div>
+                            </li>
+                            <li class="info-item">
+                                <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                                <div>
+                                    <span class="info-label">No Handphone</span>
+                                    <span class="info-value">
+                                        <a href="tel:+6285841634350">+6285841634350</a>
+                                    </span>
+                                </div>
+                            </li>
+                            <li class="info-item">
+                                <span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                                <div>
+                                    <span class="info-label">Alamat</span>
+                                    <span class="info-value">Dusun IV, Desa Sumber Asri, Kecamatan Sumber Harta, Kabupaten Musi Rawas, Sumatera Selatan</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- Keahlian -->
+                    <section class="card" aria-label="Keahlian">
+                        <div class="section-head">
+                            <h2 class="section-title">
+                                <span class="section-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                                Keahlian
+                            </h2>
+                        </div>
+
+                        <h3 class="sub-heading">Hard Skills</h3>
+                        <div class="skill-chip-list">
+                                                            <div class="skill-item">
+                                    <span class="skill-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                    <span>Excel tingkat lanjut</span>
+                                </div>
+                                                            <div class="skill-item">
+                                    <span class="skill-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                    <span>Manajemen</span>
+                                </div>
+                                                            <div class="skill-item">
+                                    <span class="skill-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                    <span>Pengembangan Bisnis</span>
+                                </div>
+                                                            <div class="skill-item">
+                                    <span class="skill-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                    <span>Pemrograman Komputer</span>
+                                </div>
+                                                    </div>
+
+                        <h3 class="sub-heading">Soft Skills</h3>
+                        <div class="tag-group">
+                                                            <span class="tag">Adaptabilitas</span>
+                                                            <span class="tag">Problem-solving</span>
+                                                    </div>
+                    </section>
+                </aside>
+
+                <!-- ========== KONTEN KANAN ========== -->
+                <div class="content">
+                    <!-- Tentang Saya -->
+                    <section class="card" id="tentang">
+                        <div class="section-head">
+                            <h2 class="section-title">
+                                <span class="section-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span>
+                                Tentang Saya
+                            </h2>
+                        </div>
+                        <div class="prose">
+                                                            <p>Saya lulusan Sistem Informasi – STMIK Bina Nusantara Jaya Lubuklinggau dengan kemampuan dalam penggunaan berbagai perangkat lunak pendukung proses bisnis. Saya juga memiliki basic coding yang membantu saya memahami alur sistem dan menyelesaikan masalah teknis sederhana.</p>
+                                                            <p>Saya adalah pribadi yang cepat belajar, siap beradaptasi, dan berkomitmen memberikan kinerja terbaik.</p>
+                                                    </div>
+                    </section>
+
+                    <!-- Pengalaman -->
+                    <section class="card" id="pengalaman">
+                        <div class="section-head">
+                            <h2 class="section-title">
+                                <span class="section-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+                                Pengalaman
+                            </h2>
+                        </div>
+
+                        <div class="timeline">
+                                                            <article class="timeline-item">
+                                    <div class="timeline-header">
+                                        <h3 class="timeline-company-title">BADAN PUSAT STATISTIK</h3>
+                                        <span class="timeline-date">Juni 2026 – Sekarang</span>
+                                    </div>
+                                    <p class="timeline-role">
+                                        Staff Umum &middot; Maganghub Kemnaker                                    </p>
+                                    <p class="timeline-desc">Mendukung administrasi umum, pengelolaan surat dan dokumen, serta penginputan data dan kebutuhan operasional kantor.</p>
+                                </article>
+                                                            <article class="timeline-item">
+                                    <div class="timeline-header">
+                                        <h3 class="timeline-company-title">STIKES FITHRAH ALDAR LUBUKLINGGAU</h3>
+                                        <span class="timeline-date">Januari 2025 – Juni 2026</span>
+                                    </div>
+                                    <p class="timeline-role">
+                                        Pembantu Ketua II                                    </p>
+                                    <p class="timeline-desc">Membantu administrasi umum dan koordinasi kegiatan serta mendukung pemenuhan kebutuhan operasional kampus.</p>
+                                </article>
+                                                            <article class="timeline-item">
+                                    <div class="timeline-header">
+                                        <h3 class="timeline-company-title">Cleanman Palembang</h3>
+                                        <span class="timeline-date">Januari 2025 – Desember 2025</span>
+                                    </div>
+                                    <p class="timeline-role">
+                                        ADMIN CLEANMAN &middot; Full Time                                    </p>
+                                    <p class="timeline-desc">Mengelola orderan masuk, mengatur tim lapangan, mencatat transaksi yang berkaitan, dan membuat laporan akhir.</p>
+                                </article>
+                                                    </div>
+                    </section>
+
+                    <!-- Lisensi dan Sertifikasi -->
+                    <section class="card" id="sertifikasi">
+                        <div class="section-head">
+                            <h2 class="section-title">
+                                <span class="section-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+                                Lisensi dan Sertifikasi
+                            </h2>
+                        </div>
+
+                                                    <article class="cert-box">
+                                <div class="cert-head">
+                                    <h3 class="cert-title">PROGRAM APLIKASI</h3>
+                                    <span class="timeline-date">Agustus 2025</span>
+                                </div>
+                                <p class="cert-issuer">Direktorat Jenderal Kekayaan Intelektual (DJKI)</p>
+                                <div class="cert-code">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>                                    <span>No. Registrasi: EC002025119767</span>
+                                </div>
+                                <p class="cert-desc">Memiliki sertifikat Hak Kekayaan Intelektual (Hak Cipta) atas karya program aplikasi yang terdaftar dan dilindungi oleh Direktorat Jenderal Kekayaan Intelektual (DJKI) Kementerian Hukum dan HAM RI.</p>
+                            </article>
+                                            </section>
+
+                    <!-- Pendidikan -->
+                    <section class="card" id="pendidikan">
+                        <div class="section-head">
+                            <h2 class="section-title">
+                                <span class="section-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                                Pendidikan
+                            </h2>
+                        </div>
+
+                        <div class="timeline">
+                                                            <article class="timeline-item">
+                                    <div class="timeline-header">
+                                        <h3 class="timeline-company-title">S1 – Sistem Informasi</h3>
+                                        <span class="timeline-date">2025</span>
+                                    </div>
+                                    <p class="timeline-role">
+                                        STMIK Bina Nusantara Jaya Lubuklinggau &middot; IPK 3.16                                    </p>
+                                                                    </article>
+                                                    </div>
+                    </section>
+
+                    <!-- Formulir Kontak -->
+                    <section class="card contact-card" id="kontak">
+                        <div class="section-head">
+                            <h2 class="section-title">
+                                <span class="section-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>
+                                Kirim Pesan
+                            </h2>
+                        </div>
+
+                        
+                        <div id="formAlert" class="alert" role="alert" style="display: none;"></div>
+
+                        <form id="staticContactForm" class="contact-form" novalidate>
+                            <div class="hp-field" aria-hidden="true">
+                                <label for="website_url">Kosongkan kolom ini</label>
+                                <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="field">
+                                    <label for="nama">Nama Lengkap</label>
+                                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" value="" required>
+                                </div>
+                                <div class="field">
+                                    <label for="email">Alamat Email</label>
+                                    <input type="email" id="email" name="email" placeholder="nama@email.com" value="" required>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="subjek">Subjek</label>
+                                <input type="text" id="subjek" name="subjek" value="">
+                            </div>
+
+                            <div class="field">
+                                <label for="pesan">Pesan</label>
+                                <textarea id="pesan" name="pesan" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                            </div>
+
+                            <div class="contact-actions">
+                                <span class="contact-note">Pesan akan diteruskan ke email atau WhatsApp.</span>
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                    <button type="button" id="sendEmailBtn" class="btn btn-outline">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m22 7-10 6L2 7"/></svg>
+                                        Kirim via Email
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                                        Kirim via WhatsApp
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Dedek Tapita &middot; Kota Palembang.</p>
+            <a href="#top" class="back-top">
+                Kembali ke atas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>            </a>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var themeToggle = document.getElementById('themeToggle');
+            var menuToggle = document.getElementById('menuToggle');
+            var navLinks = document.getElementById('navLinks');
+            var toast = document.getElementById('toast');
+
+            // 1. Toggle Dark / Light Mode
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function () {
+                    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                    root.setAttribute('data-theme', next);
+                    try { localStorage.setItem('cv-theme', next); } catch (e) {}
+                });
+            }
+
+            // 2. Menu Mobile
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', function () {
+                    var isOpen = navLinks.classList.toggle('open');
+                    menuToggle.setAttribute('aria-expanded', String(isOpen));
+                });
+
+                var anchors = navLinks.querySelectorAll('a');
+                for (var i = 0; i < anchors.length; i++) {
+                    anchors[i].addEventListener('click', function () {
+                        navLinks.classList.remove('open');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    });
+                }
+            }
+
+            // 3. Toast helper
+            var toastTimer;
+            function showToast(msg) {
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+            }
+
+            // 4. Salin Email
+            var copyBtns = document.querySelectorAll('[data-copy]');
+            for (var j = 0; j < copyBtns.length; j++) {
+                copyBtns[j].addEventListener('click', function () {
+                    var value = this.getAttribute('data-copy') || '';
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(value).then(function () {
+                            showToast('Email disalin: ' + value);
+                        }, function () {
+                            fallbackCopy(value);
+                        });
+                    } else {
+                        fallbackCopy(value);
+                    }
+                });
+            }
+
+            function fallbackCopy(value) {
+                var tmp = document.createElement('textarea');
+                tmp.value = value;
+                document.body.appendChild(tmp);
+                tmp.select();
+                document.execCommand('copy');
+                document.body.removeChild(tmp);
+                showToast('Email disalin: ' + value);
+            }
+
+            // 5. Highlight Menu Aktif Saat Scroll
+            var sections = document.querySelectorAll('main section[id]');
+            var navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+            if ('IntersectionObserver' in window && sections.length && navAnchors.length) {
+                var navObserver = new IntersectionObserver(function (entries) {
+                    for (var k = 0; k < entries.length; k++) {
+                        if (entries[k].isIntersecting) {
+                            var id = entries[k].target.getAttribute('id');
+                            for (var m = 0; m < navAnchors.length; m++) {
+                                navAnchors[m].classList.toggle('active', navAnchors[m].getAttribute('href') === '#' + id);
+                            }
+                        }
+                    }
+                }, { rootMargin: '-30% 0px -60% 0px' });
+
+                for (var s = 0; s < sections.length; s++) {
+                    navObserver.observe(sections[s]);
+                }
+            }
+
+            // 6. Formulir Kontak Statis (WhatsApp & Email untuk GitHub Pages)
+            var contactForm = document.getElementById('staticContactForm');
+            var sendEmailBtn = document.getElementById('sendEmailBtn');
+            var formAlert = document.getElementById('formAlert');
+
+            function showFormAlert(type, title, message) {
+                if (!formAlert) return;
+                formAlert.className = 'alert ' + (type === 'success' ? 'alert-success' : 'alert-error');
+                formAlert.innerHTML = '';
+                var strong = document.createElement('strong');
+                strong.textContent = title;
+                var span = document.createElement('span');
+                span.textContent = message;
+                formAlert.appendChild(strong);
+                formAlert.appendChild(span);
+                formAlert.style.display = 'block';
+            }
+
+            function validateContact() {
+                var nama = (document.getElementById('nama').value || '').trim();
+                var email = (document.getElementById('email').value || '').trim();
+                var subjek = (document.getElementById('subjek').value || '').trim();
+                var pesan = (document.getElementById('pesan').value || '').trim();
+                var hp = (document.getElementById('website_url').value || '').trim();
+
+                if (hp !== '') return null;
+
+                var errs = [];
+                if (nama.length < 2) errs.push('Nama lengkap minimal 2 karakter.');
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errs.push('Alamat email tidak valid.');
+                if (pesan.length < 10) errs.push('Pesan minimal terdiri dari 10 karakter.');
+
+                if (errs.length > 0) {
+                    showFormAlert('error', 'Periksa kembali isian formulir', errs.join(' '));
+                    return null;
+                }
+                return { nama: nama, email: email, subjek: subjek, pesan: pesan };
+            }
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (ev) {
+                    ev.preventDefault();
+                    var data = validateContact();
+                    if (!data) return;
+
+                    var lines = [
+                        'Halo Dedek Tapita,',
+                        '',
+                        'Nama: ' + data.nama,
+                        'Email: ' + data.email
+                    ];
+                    if (data.subjek) lines.push('Subjek: ' + data.subjek);
+                    lines.push('', data.pesan);
+
+                    var waUrl = 'https://wa.me/6285841634350?text=' + encodeURIComponent(lines.join('\n'));
+                    window.open(waUrl, '_blank', 'noopener,noreferrer');
+                    showFormAlert('success', 'Membuka WhatsApp...', 'Pesan Anda sudah disiapkan. Silakan tekan kirim di aplikasi WhatsApp.');
+                });
+            }
+
+            if (sendEmailBtn) {
+                sendEmailBtn.addEventListener('click', function () {
+                    var data = validateContact();
+                    if (!data) return;
+
+                    var subject = data.subjek || ('Pesan dari ' + data.nama);
+                    var body = 'Nama: ' + data.nama + '\nEmail: ' + data.email + '\n\n' + data.pesan;
+                    var mailUrl = 'mailto:dedektapita2@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+                    window.location.href = mailUrl;
+                    showFormAlert('success', 'Membuka aplikasi Email...', 'Pesan Anda sudah disiapkan. Silakan kirim melalui aplikasi Email Anda.');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
